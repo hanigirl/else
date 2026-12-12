@@ -13,6 +13,10 @@
       "destination": "/learnuiux/privacy"
     },
     {
+      "source": "/content/:path*",
+      "destination": "/learnuiux/content/:path*"
+    },
+    {
       "source": "/r/:path*",
       "destination": "/learnuiux/api/r/:path*"
     }
