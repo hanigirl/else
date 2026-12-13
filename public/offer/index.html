@@ -407,7 +407,7 @@ body:hover #hud,#hud:focus-within{opacity:1}
         <div class="timer" id="timer" dir="ltr"><div><strong id="tH">72</strong><small>שעות</small></div><div><strong id="tM">00</strong><small>דקות</small></div><div><strong id="tS">00</strong><small>שניות</small></div></div>
       </div>
       <div class="buybox">
-        <p class="was"><span>מחיר מלא <s><bdi>₪7,490</bdi></s></span><span>מחזור ראשון <s><bdi>₪6,590</bdi></s></span></p>
+        <p class="was"><span>מחיר מלא <s><bdi>₪6,590</bdi></s></span></p>
         <a class="cta" id="buy" href="https://pay.grow.link/OTk1NDI~3a1cd4542bd5a539f97be7d56ca7795e-NDA5NTcxNA" target="_blank" rel="noopener"><span class="cta-l">להצטרפות לליווי<small>מתחילים ב־<bdi>4.1.27</bdi></small></span><span class="price"><bdi>₪5,979</bdi></span></a>
       </div>
     </div>
@@ -570,9 +570,9 @@ body:hover #hud,#hud:focus-within{opacity:1}
     DEADLINE=new Date("2026-11-02T23:59:00+02:00").getTime();
     document.getElementById("coupon").textContent="timeToShine4";
   }
-  // ?round=5 runs to Fri 6.11 23:59 with coupon timeToShine5.
+  // ?round=5 runs 48 hours from Sun 13.12 ~12:00, to Tue 15.12.2026 12:00, with coupon timeToShine5.
   if(qs.get("round")==="5"){
-    DEADLINE=new Date("2026-11-06T23:59:00+02:00").getTime();
+    DEADLINE=new Date("2026-12-15T12:00:00+02:00").getTime();
     document.getElementById("coupon").textContent="timeToShine5";
   }
   // ?batch=2 (מחזור 2) runs 7 days, to Mon 30.11 09:40.
