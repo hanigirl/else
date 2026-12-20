@@ -18,6 +18,9 @@ const FRAMER_ORIGIN = process.env.FRAMER_ORIGIN || "https://adored-look-881750.f
  */
 const DESIGN_TO_CODE_ORIGIN = process.env.DESIGN_TO_CODE_ORIGIN || "https://design-to-code-site-two.vercel.app";
 
+/** d2c live webinar (GitHub Pages), served at weareelse.co.il/lives/design-to-code. */
+const D2C_WEBINAR_ORIGIN = "https://hanigirl.github.io/d2c-webinar";
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
@@ -101,6 +104,22 @@ const nextConfig: NextConfig = {
         basePath: false,
       });
     }
+
+    // The d2c live webinar is a static GitHub Pages site (repo d2c-webinar).
+    // Its asset URLs are absolute under /lives/design-to-code/, so both the
+    // page and every file it loads pass through these two rules.
+    externalRewrites.push(
+      {
+        source: "/lives/design-to-code",
+        destination: `${D2C_WEBINAR_ORIGIN}/`,
+        basePath: false,
+      },
+      {
+        source: "/lives/design-to-code/:path*",
+        destination: `${D2C_WEBINAR_ORIGIN}/:path*`,
+        basePath: false,
+      }
+    );
 
     return {
       beforeFiles: externalRewrites,
