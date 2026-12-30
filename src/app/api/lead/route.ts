@@ -1,4 +1,5 @@
 import { addLeadToList, sendConfirmation, type Lead } from "@/lib/brevo";
+import { ensureOfferLink } from "@/lib/offer";
 import { BOOKING_URL, STAGES } from "@/content/fitCall";
 
 const clip = (v: unknown, max = 120) =>
@@ -44,6 +45,13 @@ export async function POST(request: Request) {
     // the server logs even though the visitor only sees a retry message.
     console.error("[lead] Brevo call failed:", err);
     return Response.json({ error: "upstream" }, { status: 502 });
+  }
+
+  // Their personal offer link, ready for the email after the call. Logged, not shown, if it fails.
+  try {
+    await ensureOfferLink(lead.email);
+  } catch (err) {
+    console.error("[lead] offer link failed:", err);
   }
 
   // The lead is already saved — a failed email is logged, never shown as a failed form.
