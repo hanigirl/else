@@ -226,6 +226,9 @@ body{background:var(--frame);color:var(--white);font-family:var(--sans);overflow
 .cal-d.one .cal-m{background:none;border:1px solid rgba(175,186,254,.45);color:var(--pixel)}
 .cal-t{font-size:20px;line-height:1.2;color:#fff}
 /* Same calendar without dates, inside the programme slide */
+.sched-when{position:absolute;right:128px;top:936px;height:calc(40px / var(--s,1));display:flex;align-items:center;gap:14px;margin:0;font-size:28px;line-height:1;color:var(--dim)}
+.sched-when b{color:#fff}
+.sched-when span::before{content:"·";margin-inline-end:14px}
 .sched .cal{grid-template-columns:120px repeat(5,1fr);grid-auto-rows:76px}
 .sched .cal-d{gap:5px;padding:8px 14px}
 .sched .cal-d.drill{background:rgba(86,81,237,.14);border-color:rgba(175,186,254,.5);box-shadow:none}
@@ -357,6 +360,8 @@ body:hover #hud,#hud:focus-within{opacity:1}
   .cal-d.we .cal-n{font-size:10px}
   .cal-m{font-size:9.5px;padding:3px 4px;white-space:nowrap}
   .cal-t{display:none}
+  .sched-when{position:static;height:auto;flex-wrap:wrap;gap:4px 8px;margin:0 0 18px;font-size:17px;line-height:1.4}
+  .sched-when span::before{margin-inline-end:8px}
   .sched .cal{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-rows:auto;gap:8px}
   .sched .cal-h,.sched .cal-d:not(.ses){display:none}
   .sched .cal-w,.sched .cal-w .latin{font-size:15px}
@@ -508,8 +513,8 @@ body:hover #hud,#hud:focus-within{opacity:1}
       <li><img class="star" src="/learnuiux/offer/star.svg" width="37.97" height="38.204" alt=""><h3>תיק עבודות כתוצר שנגזר מהתהליך</h3><p>מעכשיו כל פרויקט בונה את עצמו בתיק העבודות ומכניס אתכם לשוק עם הדרישות החדשות</p></li>
     </ul>
     <button class="syl-toggle" id="sylToggle" type="button" aria-expanded="false" aria-controls="sched"><span class="t-open">לו״ז התכנית (נתון לשינויים)</span><span class="t-close">סגירת הלו״ז וחזרה לתכנית</span></button>
-    <!-- Cohort 1 calendar without dates: two sessions a week (the second is practice), no holiday break -->
-    <div class="sched" id="sched"><div class="cal">
+    <!-- Cohort 1 calendar without weekly dates: two sessions a week (the second is practice), no holiday break. Opening date and hours are in .sched-when -->
+    <div class="sched" id="sched"><p class="sched-when"><b>פותחים ב־<bdi>18.1</bdi></b><span>ימי שני וחמישי</span><span><bdi>18:00-21:00</bdi></span></p><div class="cal">
       <span class="cal-h"></span><span class="cal-h">א׳</span><span class="cal-h">ב׳</span><span class="cal-h">ג׳</span><span class="cal-h">ד׳</span><span class="cal-h">ה׳</span>
       <b class="cal-w">שבוע <span class="latin">01</span></b>
       <div class="cal-d"></div><div class="cal-d ses"><i class="cal-m">מפגש 1</i><span class="cal-t">סט־אפ וניהול קונטקסט</span></div><div class="cal-d"></div><div class="cal-d"></div><div class="cal-d ses drill"><i class="cal-m">מפגש 2</i><span class="cal-t">תרגול קבוצתי</span><span class="live">Live</span></div>
