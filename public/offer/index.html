@@ -236,6 +236,7 @@ body{background:var(--frame);color:var(--white);font-family:var(--sans);overflow
 .sched .cal-d.final{background:var(--pixel);border-color:var(--pixel)}
 .sched .cal-d.final .cal-t{color:var(--ink);font-weight:700}
 .sched .cal-d.final .cal-m{background:var(--indigo)}
+.cal-day{display:none}
 .live{position:absolute;left:12px;top:8px;display:flex;align-items:center;gap:8px;direction:ltr;padding:5px 12px 5px 10px;border-radius:999px;background:rgba(6,8,28,.72);font-family:var(--latin);font-size:16px;font-weight:500;line-height:1;color:#FF9A4D}
 .live::before{content:"";width:10px;height:10px;border-radius:50%;background:#FF7A1A;box-shadow:0 0 6px 1px #FF7A1A,0 0 16px 4px rgba(255,122,26,.65);animation:live 1.8s ease-in-out infinite}
 .final .live{background:var(--night)}
@@ -369,6 +370,7 @@ body:hover #hud,#hud:focus-within{opacity:1}
   .sched .cal-d{min-height:0;flex-direction:row;justify-content:flex-start;gap:12px;padding:13px 14px;border-radius:14px}
   .sched .cal-m{flex:none;min-width:68px;font-size:12px;padding:4px 9px!important;text-align:center}
   .sched .cal-t{display:block;font-size:17px}
+  .cal-day{display:inline}
   .live{position:static;flex:none;margin-right:auto;font-size:12px;gap:6px;padding:5px 10px 5px 8px}
   .live::before{width:8px;height:8px}
   .cal-key{position:relative;right:auto;bottom:auto;margin-top:18px;flex-wrap:wrap;gap:12px 22px;font-size:13px}
@@ -513,7 +515,7 @@ body:hover #hud,#hud:focus-within{opacity:1}
       <li><img class="star" src="/learnuiux/offer/star.svg" width="37.97" height="38.204" alt=""><h3>תיק עבודות כתוצר שנגזר מהתהליך</h3><p>מעכשיו כל פרויקט בונה את עצמו בתיק העבודות ומכניס אתכם לשוק עם הדרישות החדשות</p></li>
     </ul>
     <button class="syl-toggle" id="sylToggle" type="button" aria-expanded="false" aria-controls="sched"><span class="t-open">לו״ז התכנית (נתון לשינויים)</span><span class="t-close">סגירת הלו״ז וחזרה לתכנית</span></button>
-    <!-- Cohort 1 calendar without weekly dates: two sessions a week (the second is practice), no holiday break. Opening date and hours are in .sched-when -->
+    <!-- Cohort 1 calendar without weekly dates: two sessions a week (the second is practice), no holiday break. Session 8 is on Wednesday; phones have no day columns, so .cal-day names it there. Opening date and hours are in .sched-when -->
     <div class="sched" id="sched"><p class="sched-when"><b>פותחים ב־<bdi>18.1</bdi></b><span>ימי שני וחמישי</span><span><bdi>18:00-21:00</bdi></span></p><div class="cal">
       <span class="cal-h"></span><span class="cal-h">א׳</span><span class="cal-h">ב׳</span><span class="cal-h">ג׳</span><span class="cal-h">ד׳</span><span class="cal-h">ה׳</span>
       <b class="cal-w">שבוע <span class="latin">01</span></b>
@@ -523,7 +525,7 @@ body:hover #hud,#hud:focus-within{opacity:1}
       <b class="cal-w">שבוע <span class="latin">03</span></b>
       <div class="cal-d"></div><div class="cal-d ses"><i class="cal-m">מפגש 5</i><span class="cal-t">דיזיין ספרינט א׳</span><span class="live">Live</span></div><div class="cal-d"></div><div class="cal-d"></div><div class="cal-d ses drill"><i class="cal-m">מפגש 6</i><span class="cal-t">תרגול קבוצתי</span><span class="live">Live</span></div>
       <b class="cal-w">שבוע <span class="latin">04</span></b>
-      <div class="cal-d"></div><div class="cal-d ses"><i class="cal-m">מפגש 7</i><span class="cal-t">דיזיין ספרינט ב׳</span><span class="live">Live</span></div><div class="cal-d"></div><div class="cal-d"></div><div class="cal-d ses drill"><i class="cal-m">מפגש 8</i><span class="cal-t">תרגול קבוצתי</span><span class="live">Live</span></div>
+      <div class="cal-d"></div><div class="cal-d ses"><i class="cal-m">מפגש 7</i><span class="cal-t">דיזיין ספרינט ב׳</span><span class="live">Live</span></div><div class="cal-d"></div><div class="cal-d ses drill"><i class="cal-m">מפגש 8</i><span class="cal-t">תרגול קבוצתי<span class="cal-day"> · יום רביעי</span></span><span class="live">Live</span></div><div class="cal-d"></div>
       <b class="cal-w">שבוע <span class="latin">05</span></b>
       <div class="cal-d"></div><div class="cal-d ses"><i class="cal-m">מפגש 9</i><span class="cal-t">עקרונות <bdi>UI</bdi> בעולם החדש</span></div><div class="cal-d"></div><div class="cal-d"></div><div class="cal-d ses drill"><i class="cal-m">מפגש 10</i><span class="cal-t">תרגול קבוצתי</span><span class="live">Live</span></div>
       <b class="cal-w">שבוע <span class="latin">06</span></b>
