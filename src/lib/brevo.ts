@@ -32,6 +32,18 @@ async function getKey(): Promise<string> {
   return (cachedKey = fromFile);
 }
 
+/** One call to Brevo's contacts API. `path` goes after /v3/contacts. */
+export async function brevoContacts(method: "GET" | "PUT", path: string, body?: unknown): Promise<unknown> {
+  const res = await fetch(`${API}${path}`, {
+    method,
+    headers: { "api-key": await getKey(), accept: "application/json", "content-type": "application/json" },
+    body: body === undefined ? undefined : JSON.stringify(body),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`Brevo ${res.status}: ${await res.text()}`);
+  return res.status === 204 ? null : res.json();
+}
+
 export type Lead = {
   name: string;
   phone: string;
