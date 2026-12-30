@@ -177,9 +177,9 @@ body{background:var(--frame);color:var(--white);font-family:var(--sans);overflow
 .headline span{color:var(--pixel)}
 .sched{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s}
 /* ---------- Joining: price, coupon, timer, payment link ---------- */
-/* the price starts 40 screen px under the menu (centred on 72px, 19px to its bottom edge); the timer stays at the bottom */
-.joinbox{position:absolute;right:0;left:0;top:calc(72px + 59px / var(--s,1));bottom:97px;display:flex;flex-direction:column;align-items:center}
-.jmain{position:relative;width:1040px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 72px}
+/* the price is centred between the menu (centred on 72px, 19 screen px to its bottom edge) and the line above the timer */
+.joinbox{position:absolute;right:0;left:0;top:calc(72px + 19px / var(--s,1));bottom:97px;display:flex;flex-direction:column;align-items:center}
+.jmain{position:relative;width:1040px;margin:auto 0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 72px}
 .jmain h2{margin:0 0 26px;font-size:44px;font-weight:700;line-height:1.15;color:var(--pixel)}
 .was{margin:0;font-size:28px;color:var(--dim)}
 .was s{position:relative;margin-inline-start:12px;text-decoration:none;font-family:var(--latin);font-size:38px;color:rgba(246,247,253,.75)}
@@ -202,7 +202,7 @@ body{background:var(--frame);color:var(--white);font-family:var(--sans);overflow
 .ticket .lab{margin:0 0 12px;font-size:22px;color:rgba(246,247,253,.85)}
 .ticket .lab b{color:#fff}
 .code{display:inline-block;padding:10px 22px;border:2px dashed var(--pixel);border-radius:12px;font-size:34px;letter-spacing:.03em;color:#fff;user-select:all}
-.clock{width:100%;margin-top:auto;display:flex;justify-content:center;align-items:center;gap:56px;padding:28px 0 0;border-top:calc(1px / var(--s,1)) solid rgba(255,255,255,.1)}
+.clock{width:100%;display:flex;justify-content:center;align-items:center;gap:56px;padding:28px 0 0;border-top:calc(1px / var(--s,1)) solid rgba(255,255,255,.1)}
 .clock .lab{margin:0;font-size:28px;color:var(--dim)}
 .timer{display:flex;gap:20px}
 .timer div{min-width:110px;text-align:center}
@@ -327,7 +327,7 @@ body:hover #hud,#hud:focus-within{opacity:1}
   .sched{position:relative;inset:auto;display:none;margin-bottom:8px}
   .syllabus.open .sched{display:block}
   .joinbox{position:relative;top:auto;bottom:auto}
-  .jmain{width:100%;padding:12px 0 34px}
+  .jmain{width:100%;margin:0;padding:12px 0 34px}
   .join[data-offer="on"] .jmain{margin-top:64px;padding-top:66px}
   .jmain h2{font-size:23px;margin-bottom:20px}
   .was{font-size:15px}
